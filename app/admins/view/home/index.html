@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="/static/layui/css/layui.css" />
+	<script src="/static/layui/layui.js"></script>
+	<title>后台管理系统</title>
+	<style>
+		*{
+			padding: 0;
+			margin: 0;
+		}
+		
+		.header{
+			width: 100%;
+			height: 80px;
+			background: #1e9fff;
+			line-height: 80px;
+			padding: 0 10px;
+		}
+		.header-title{
+			float: left;
+			color: #fff;
+			font-size: 15px;
+		}
+		.header-admin-info{
+			float: right;
+			margin-right: 30px;
+			color: #fff;
+			font-size: 15px;
+		}
+		.main-menus{
+			width: 200px;
+		}
+		
+		.layui-nav-side{
+			top: 80px;
+		}
+	</style>
+</head>
+<body>
+
+	
+	<div class="header">
+		<span class="header-title">后台管理系统</span>
+		<div class="header-admin-info">
+			<span>{$admin['username']}[{$group['title']}]</span>
+			<a href="#" style="margin-left: 5px; color: #fff; text-decoration: none;">退出登录</a>
+			</div>
+	</div>
+	
+	<div class="main-menus">
+		<ul class="layui-nav layui-nav-tree layui-nav-side">
+			{foreach $menulist as $key=> $menu}
+		  <li class="layui-nav-item {$key==0?'layui-nav-itemed':''}">
+		    <a href="javascript:;">{$menu['title']}</a>
+		    <dl class="layui-nav-child">
+		    	{foreach $menu['children'] as $chd}
+		      <dd><a href="javascript:;" onclick="firemenu(this)" controller="{$chd['controller']}" action="{$chd['action']}">{$chd['title']}</a></dd>
+		       {/foreach}
+		    </dl>
+		  </li>
+		  {/foreach}
+		</ul>
+	</div>
+	
+	<div style="position: fixed; top: 80px; left: 200px; right: 0;">
+		<iframe src="/admins/home/welcome" frameborder="0" style="width: 100%; height: 100%;" onload="reset_height(this)" frameborder="0"></iframe>
+	</div>
+
+
+
+	
+</body>
+</html>
+<script>
+	$ = layui.jquery;
+	var hash=window.location.hash;
+	
+	
+		
+	if (hash.length > 0) {
+		
+		hash = hash.replace('#/','');
+		var url='/admins/'+ hash;
+		$('iframe').attr('src',url);
+	}
+
+	
+	function reset_height(obj){
+		var height = document.documentElement.clientHeight - 80;	
+		$(obj).parent('div').height(height);
+	}
+
+	function firemenu(obj){
+		var controller=$(obj).attr('controller');
+		var action = $(obj).attr('action');
+		var url = '/admins/'+controller+'/'+action;
+		$('iframe').attr('src',url);
+		window.location.hash = '/'+controller+'/'+action;
+		
+	}
+
+</script>
+
